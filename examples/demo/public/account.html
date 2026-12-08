@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · PasskeyUX Demo</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/elements.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <h1>Account settings</h1>
+      <form method="post" action="/auth/logout"><button class="plain" type="submit">Sign out</button></form>
+    </div>
+    <p class="muted">Signed in as <strong id="who">…</strong></p>
+
+    <!-- F01: promotion, hidden once the user has a passkey -->
+    <passkey-promo dismissible></passkey-promo>
+
+    <!-- F02: passkeys above the password section -->
+    <passkey-auth-methods>
+      <section class="card" id="password-section">
+        <h2 style="margin:0 0 .25rem;font-size:1.2rem">Password</h2>
+        <p class="muted" id="pw-state" style="margin:0">…</p>
+      </section>
+      <!-- F08 / F23 / F24 / F28 (+ F13 / F26 via server policy) -->
+      <passkey-manager slot="passkeys"></passkey-manager>
+    </passkey-auth-methods>
+
+    <details class="card">
+      <summary>Factor audit (research view)</summary>
+      <p class="muted">Components report the factors they implement via <code>data-passkey-factor</code>; the server reports its policies at <code>/passkeys/factors</code>.</p>
+      <pre id="audit">…</pre>
+    </details>
+  </main>
+  <script type="module">
+    import { auditFactors } from '/elements.js';
+    const me = await (await fetch('/api/me')).json();
+    document.getElementById('who').textContent = me?.username ?? '';
+    document.getElementById('pw-state').textContent = me?.hasPassword ? 'A password is set for this account.' : 'No password. This account signs in with passkeys only.';
+    const server = await (await fetch('/passkeys/factors')).json();
+    const ui = auditFactors();
+    const enabled = Object.entries(server.factors).filter(([, v]) => v).map(([k]) => k);
+    document.getElementById('audit').textContent =
+      `UI factors on this page:   ${ui.present.join(' ')}\nServer-enforced factors:   ${enabled.join(' ')}`;
+  </script>
+</body>
+</html>

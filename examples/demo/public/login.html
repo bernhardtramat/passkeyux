@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · PasskeyUX Demo</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/elements.js"></script>
+</head>
+<body>
+  <main class="narrow">
+    <h1>Sign in</h1>
+    <p id="error" class="err" role="alert" hidden></p>
+
+    <section class="card">
+      <!-- F02: passkey option rendered first regardless of markup order -->
+      <passkey-auth-methods>
+        <!-- F19: fallback methods, labelled "Other ways to sign in" -->
+        <passkey-fallback>
+          <form method="post" action="/auth/password">
+            <label for="username">Username</label>
+            <!-- F18: autofill suggests passkeys in the identifier field -->
+            <passkey-username-field redirect="/account">
+              <input id="username" name="username" required>
+            </passkey-username-field>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="plain" type="submit">Sign in with password</button>
+          </form>
+        </passkey-fallback>
+        <!-- F17: dedicated passkey button -->
+        <passkey-signin-button slot="passkeys" redirect="/account"></passkey-signin-button>
+      </passkey-auth-methods>
+    </section>
+
+    <details class="card">
+      <summary>New here? Create a demo account</summary>
+      <form method="post" action="/auth/signup">
+        <label for="su-user">Username</label>
+        <input id="su-user" name="username" autocomplete="username" required>
+        <label for="su-pass">Password <span class="muted">(leave empty for a passkey-only account)</span></label>
+        <input id="su-pass" name="password" type="password" autocomplete="new-password">
+        <button class="plain" type="submit">Create account</button>
+      </form>
+    </details>
+  </main>
+  <script>
+    const e = new URLSearchParams(location.search).get('error');
+    if (e) {
+      const el = document.getElementById('error');
+      el.textContent = e === 'taken' ? 'That username is taken.' : 'Username or password is incorrect.';
+      el.hidden = false;
+    }
+  </script>
+</body>
+</html>
