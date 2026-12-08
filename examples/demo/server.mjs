@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { createPasskeyRouter } from '@passkeyux/server';
+import { createPasskeyRouter } from 'passkeyux/server';
 
 /**
  * Chooses the verifier from an evnironment variable
@@ -18,7 +18,7 @@ import { createPasskeyRouter } from '@passkeyux/server';
  * undefined means "use the built-in verifier"
  */
 const verifier = process.env.VERIFIER === 'simplewebauthn'
-  ? (await import('@passkeyux/verifier-simplewebauthn')).simpleWebAuthnVerifier()
+  ? (await import('passkeyux/simplewebauthn')).simpleWebAuthnVerifier()
   : undefined;
 
 /**
@@ -26,7 +26,7 @@ const verifier = process.env.VERIFIER === 'simplewebauthn'
  * The path to the built browser bundle it serves as /element.js
  */
 const here = path.dirname(fileURLToPath(import.meta.url));
-const elementsBundle = path.join(here, '..', '..', 'packages', 'elements', 'dist', 'index.js');
+const elementsBundle = path.join(here, '..', '..', 'packages', 'passkeyux', 'dist', 'elements', 'index.js');
 /**
  * This is where the bundled React and Vue example apps are written by their bundle scripts
  * The server reads them on request so they can be rebuilt without restarting the app

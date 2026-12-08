@@ -160,7 +160,7 @@ test('usePasskeys hook: create, list, remove (with last-passkey guard) and signI
 });
 
 test('importing the React package on the server (SSR) does not touch browser globals', { skip }, async () => {
-  const m = await import('@passkeyux/react');
+  const m = await import('passkeyux/react');
   const { renderToString } = await import('react-dom/server');
   const { createElement: h } = await import('react');
   const html = renderToString(

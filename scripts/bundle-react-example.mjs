@@ -1,5 +1,5 @@
 /**
- * Bundles examples/react (React + @passkeyux/react + the elements) into
+ * Bundles examples/react (React + passkeyux/react + the elements) into
  * examples/react/dist/app.js, which the demo server serves at /react.
  * Needs react and react-dom installed (npm install) and the packages built (npm run build).
  */

@@ -35,7 +35,7 @@ const wrap = async <T>(fn: () => Promise<T>): Promise<T> => {
  * The attestation option is reserved for a future mode that trusts attestation. Currently only logged
  */
 export function simpleWebAuthnVerifier({ attestation = false }: { attestation?: boolean } = {}): Verifier {
-  console.log('Using simpleWebAuthnVerifier with attestation', attestation);
+  // console.log('Using simpleWebAuthnVerifier with attestation', attestation);
   return {
     /**
      * Translates the router's input names to SimpleWebAuthn's (expectedRpID to expected RPID)

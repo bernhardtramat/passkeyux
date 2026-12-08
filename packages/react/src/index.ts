@@ -7,7 +7,7 @@
  * React bindings for PasskeyUX.
  *
  * The components are thin wrappers over the Web Components in
- * @passkeyux/elements: they render the custom element, pass props as
+ * passkeyux/elements: they render the custom element, pass props as
  * attributes and turn the elements' DOM events into callback props.
  *
  * The elements bundle touches browser globals (HTMLElement) when it loads, so

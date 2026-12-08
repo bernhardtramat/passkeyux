@@ -3,3 +3,5 @@ dist/
 *.log
 test-results/
 .DS_Store
+packages/passkeyux/README.md
+packages/passkeyux/LICENSE

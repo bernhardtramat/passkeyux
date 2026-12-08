@@ -13,7 +13,7 @@ import {
   PasskeyUsernameField,
   usePasskeys,
   usePasskeySupport,
-} from '@passkeyux/react';
+} from 'passkeyux/react';
 
 /** 
  * Sends form fieds to the demo's existing /auth/* endpoints as a URL-encoded body 

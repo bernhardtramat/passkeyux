@@ -1,6 +1,6 @@
 // Test fixture: a Vue UI built only from the usePasskeys composable (no components).
 import { createApp, defineComponent, h } from 'vue';
-import { usePasskeys } from '@passkeyux/vue';
+import { usePasskeys } from 'passkeyux/vue';
 
 const ComposableApp = defineComponent({
   setup() {

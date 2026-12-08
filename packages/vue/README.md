@@ -1,7 +1,7 @@
-# @passkeyux/vue
+# PasskeyUX for Vue
 
 Vue 3 components and composables for PasskeyUX. They are thin wrappers over
-the Web Components in `@passkeyux/elements`: same UI, same factors, same
+the Web Components in `passkeyux/elements`: same UI, same factors, same
 server API, with props and Vue events instead of attributes and DOM events.
 
 - Vue 3.3 or newer.
@@ -9,20 +9,20 @@ server API, with props and Vue events instead of attributes and DOM events.
   browser on mount.
 - Written with render functions, so no `isCustomElement` compiler setting is needed.
 
-> Status: written against Vue's public API and type-checked, but the browser and SSR
-> tests (`test/e2e/vue.e2e.test.mjs`) have not run yet, because Vue couldn't be
-> installed where this package was written. Run `npm install && npm test` before relying on it.
+> Status: type-checked, and the server-side rendering test passes with Vue 3.5. The browser
+> tests in `test/e2e/vue.e2e.test.mjs` still need a run on a machine with Playwright's
+> Chromium (`npx playwright install chromium && npm run test:e2e`).
 
 ## Install
 
 ```bash
-npm install @passkeyux/vue   # brings in @passkeyux/elements and core
+npm install passkeyux   # Vue 3.3+ comes from your app
 ```
 
 ```js
 // main.js
 import { createApp } from 'vue';
-import { PasskeyUX } from '@passkeyux/vue';
+import { PasskeyUX } from 'passkeyux/vue';
 
 createApp(App).use(PasskeyUX, { api: '/passkeys' }).mount('#app');
 ```
@@ -99,7 +99,7 @@ it's you" dialog (F13/F26) opens automatically when the server asks for it.
 ## Composables
 
 ```js
-import { usePasskeys, usePasskeySupport, providePasskeyApi } from '@passkeyux/vue';
+import { usePasskeys, usePasskeySupport, providePasskeyApi } from 'passkeyux/vue';
 
 const { supported, autofill } = usePasskeySupport();   // refs; null while checking
 

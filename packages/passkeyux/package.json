@@ -1,0 +1,38 @@
+{
+  "name": "passkeyux",
+  "version": "0.2.0",
+  "description": "Passkey sign-in, setup and management components (Web Components, React, Vue) plus a Node server router, built on the 28-factor framework from 'Passkeys in the Wild' (SOUPS 2026).",
+  "type": "module",
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/core/index.d.ts", "default": "./dist/core/index.js" },
+    "./server": { "types": "./dist/server/index.d.ts", "default": "./dist/server/index.js" },
+    "./elements": { "types": "./dist/elements/index.d.ts", "default": "./dist/elements/index.js" },
+    "./react": { "types": "./dist/react/index.d.ts", "default": "./dist/react/index.js" },
+    "./vue": { "types": "./dist/vue/index.d.ts", "default": "./dist/vue/index.js" },
+    "./simplewebauthn": { "types": "./dist/simplewebauthn/index.d.ts", "default": "./dist/simplewebauthn/index.js" },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["./dist/elements/index.js"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node ../../scripts/build-passkeyux.mjs"
+  },
+  "peerDependencies": {
+    "@simplewebauthn/server": "^14.0.0",
+    "react": ">=18",
+    "vue": "^3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@simplewebauthn/server": { "optional": true },
+    "react": { "optional": true },
+    "vue": { "optional": true }
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["passkeys", "webauthn", "fido2", "authentication", "web-components", "react", "vue", "express", "usability"],
+  "repository": { "type": "git", "url": "git+https://github.com/bernhardtramat/passkeyux.git" },
+  "homepage": "https://github.com/bernhardtramat/passkeyux#readme",
+  "bugs": { "url": "https://github.com/bernhardtramat/passkeyux/issues" },
+  "license": "MIT"
+}

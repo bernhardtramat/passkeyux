@@ -1,5 +1,5 @@
 {
-  "name": "passkeyux",
+  "name": "passkeyux-monorepo",
   "private": true,
   "version": "0.1.0",
   "description": "Passkey components mapped to the 28-factor framework from 'Passkeys in the Wild' (SOUPS 2026).",
@@ -10,15 +10,16 @@
     "packages/elements",
     "packages/verifier-simplewebauthn",
     "packages/react",
-    "packages/vue"
+    "packages/vue",
+    "packages/passkeyux"
   ],
   "scripts": {
-    "build": "npm run build -w @passkeyux/core && npm run build -w @passkeyux/server && npm run build -w @passkeyux/elements && npm run build -w @passkeyux/verifier-simplewebauthn && npm run build -w @passkeyux/react && npm run build -w @passkeyux/vue",
+    "build": "npm run build -w @passkeyux/core && npm run build -w @passkeyux/server && npm run build -w @passkeyux/elements && npm run build -w @passkeyux/verifier-simplewebauthn && npm run build -w @passkeyux/react && npm run build -w @passkeyux/vue && npm run build -w passkeyux",
     "test": "npm run build && npm run test:unit && npm run test:e2e",
     "test:unit": "node --test \"test/unit/*.test.mjs\"",
     "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
     "demo": "npm run build && node examples/demo/server.mjs",
-    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/server --noEmit && tsc -p packages/elements --noEmit && tsc -p packages/verifier-simplewebauthn --noEmit && tsc -p packages/react --noEmit && tsc -p packages/vue --noEmit",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/server --noEmit && tsc -p packages/elements --noEmit && tsc -p packages/verifier-simplewebauthn --noEmit && tsc -p packages/react --noEmit && tsc -p packages/vue --noEmit && tsc -p test/types --noEmit",
     "test:simplewebauthn": "npm run build && VERIFIER=simplewebauthn npm run test:unit && VERIFIER=simplewebauthn npm run test:e2e",
     "demo:react": "npm run build && node scripts/bundle-react-example.mjs && node examples/demo/server.mjs",
     "demo:vue": "npm run build && node scripts/bundle-vue-example.mjs && node examples/demo/server.mjs"

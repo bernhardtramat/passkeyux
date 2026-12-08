@@ -1,4 +1,5 @@
 {
+  "private": true,
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@passkeyux/verifier-simplewebauthn",
   "version": "0.1.0",

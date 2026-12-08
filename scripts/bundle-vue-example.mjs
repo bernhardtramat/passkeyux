@@ -1,5 +1,5 @@
 /*
- * Bundles examples/vue (Vue + @passkeyux/vue + the elements) into
+ * Bundles examples/vue (Vue + passkeyux/vue + the elements) into
  * examples/vue/dist/app.js, which the demo server serves at /vue.
  * Needs vue installed (npm install) and the packages built (npm run build).
  */

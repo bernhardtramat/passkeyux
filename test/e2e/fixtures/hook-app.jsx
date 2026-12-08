@@ -1,7 +1,7 @@
 // Test fixture: a UI built only from the usePasskeys hook (no components).
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { usePasskeys } from '@passkeyux/react';
+import { usePasskeys } from 'passkeyux/react';
 
 function HookApp() {
   const { passkeys, loading, error, create, remove, signIn, hasOtherSignInMethod } = usePasskeys();

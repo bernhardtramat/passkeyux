@@ -1,7 +1,7 @@
-# @passkeyux/react
+# PasskeyUX for React
 
 React components and hooks for PasskeyUX. They are thin wrappers over the
-Web Components in `@passkeyux/elements`: same UI, same factors, same server
+Web Components in `passkeyux/elements`: same UI, same factors, same server
 API, with props and callbacks instead of attributes and DOM events.
 
 - Works with React 18 and 19.
@@ -12,7 +12,7 @@ API, with props and callbacks instead of attributes and DOM events.
 ## Install
 
 ```bash
-npm install @passkeyux/react   # brings in @passkeyux/elements and core
+npm install passkeyux   # React 18+ comes from your app
 ```
 
 The server side is unchanged: mount `createPasskeyRouter` as described in
@@ -21,7 +21,7 @@ The server side is unchanged: mount `createPasskeyRouter` as described in
 ## Sign-in page
 
 ```jsx
-import { PasskeyAuthMethods, PasskeyFallback, PasskeySignInButton, PasskeyUsernameField } from '@passkeyux/react';
+import { PasskeyAuthMethods, PasskeyFallback, PasskeySignInButton, PasskeyUsernameField } from 'passkeyux/react';
 
 function SignIn() {
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ want a full page load (same-origin URLs only).
 ## Account settings
 
 ```jsx
-import { PasskeyAuthMethods, PasskeyManager, PasskeyPromo } from '@passkeyux/react';
+import { PasskeyAuthMethods, PasskeyManager, PasskeyPromo } from 'passkeyux/react';
 
 <PasskeyPromo dismissible onCreated={(p) => toast(`Added ${p.name}`)} />
 <PasskeyAuthMethods>

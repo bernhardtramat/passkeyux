@@ -1,4 +1,5 @@
 {
+  "private": true,
   "name": "@passkeyux/core",
   "version": "0.1.0",
   "description": "Factor registry, protocol types and encoding helpers shared by the PasskeyUX packages.",

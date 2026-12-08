@@ -13,15 +13,20 @@ so a page can be audited against the framework automatically.
 - **Framework-agnostic UI.** Standard Web Components (Shadow DOM) that work in React, Vue, Angular or plain HTML.
 - **Express-compatible server.** `app.use('/passkeys', createPasskeyRouter({...}))`.
 
-## Packages
+## What's in the package
 
-| Package | What it is |
-|---|---|
-| `@passkeyux/core` | Factor registry (all 28), wire-protocol types, base64url, AAGUID names |
-| `@passkeyux/server` | Relying-party middleware: options/verify endpoints, reauth policy, last-passkey guard, lifecycle events, stores |
-| `@passkeyux/vue` | Vue 3 components and composables wrapping the elements; SSR-safe ([README](packages/vue/README.md)) |
-| `@passkeyux/react` | React components and hooks wrapping the elements; SSR-safe ([README](packages/react/README.md)) |
-| `@passkeyux/elements` | Web Components + `PasskeyClient` (single ESM bundle, ~37 KB unminified) |
+One package, `passkeyux`, with a separate import path for each part, so your server and browser code each load only what they use:
+
+| Import | Runs in | What it is |
+|---|---|---|
+| `passkeyux/server` | Node | Relying-party middleware: options/verify endpoints, reauth policy, last-passkey guard, lifecycle events, stores |
+| `passkeyux/elements` | Browser | Web Components + `PasskeyClient` (single ESM bundle, ~40 KB unminified) |
+| `passkeyux/react` | Browser (React 18+) | React components and hooks wrapping the elements; SSR-safe ([guide](packages/react/README.md)) |
+| `passkeyux/vue` | Browser (Vue 3.3+) | Vue 3 components and composables wrapping the elements; SSR-safe ([guide](packages/vue/README.md)) |
+| `passkeyux/simplewebauthn` | Node (optional) | Verifier adapter that runs ceremonies through `@simplewebauthn/server` |
+| `passkeyux` | Both | Factor registry (all 28), wire-protocol types, base64url, AAGUID names |
+
+React, Vue and `@simplewebauthn/server` are optional peer dependencies: install only the one your app uses. The server and elements have no third-party runtime dependencies.
 
 ## MVP factor coverage (v0.1)
 
@@ -54,19 +59,35 @@ the `hint` option on `register()` (F09 "Add a security key").
 - [React components and hooks](packages/react/README.md)
 - [Vue components and composables](packages/vue/README.md)
 
-## Quick start
+## Install
 
 ```bash
+npm install passkeyux
+```
+
+That one package covers the server, the Web Components, and the React and Vue wrappers. React or Vue apps import from `passkeyux/react` or `passkeyux/vue`; nothing else to install.
+
+Optional: to verify passkeys with SimpleWebAuthn instead of the built-in verifier, also run `npm install @simplewebauthn/server` and use `passkeyux/simplewebauthn`.
+
+Then follow [Adding passkeys to your website](docs/adding-passkeys.md), or use the snippets below.
+
+## Run the demo from source
+
+```bash
+git clone https://github.com/bernhardtramat/passkeyux.git
+cd passkeyux
 npm install
 npm run build
 npm run demo          # http://localhost:3000 (zero-dependency node:http host app)
 npm test              # unit + Playwright e2e (Chromium virtual authenticator)
 ```
 
+The source is split into private workspace packages under `packages/` (`core`, `server`, `elements`, `react`, `vue`, `verifier-simplewebauthn`). `npm run build` builds them and assembles `packages/passkeyux`, the one package published to npm (`npm publish -w passkeyux`).
+
 ### Server (Express)
 
 ```js
-import { createPasskeyRouter, expressSessionAdapter } from '@passkeyux/server';
+import { createPasskeyRouter, expressSessionAdapter } from 'passkeyux/server';
 
 const passkeys = createPasskeyRouter({
   rpId: 'example.com',
@@ -89,7 +110,7 @@ await passkeys.markAuthenticated(req);
 ### UI
 
 ```html
-<script type="module" src="/elements.js"></script>  <!-- @passkeyux/elements/dist/index.js -->
+<script type="module" src="/elements.js"></script>  <!-- serve node_modules/passkeyux/dist/elements/index.js, or import 'passkeyux/elements' in your bundler -->
 
 <!-- Sign-in page -->
 <passkey-auth-methods>
@@ -127,7 +148,7 @@ configurable, because cross-site consistency is the point.
 ### Auditing a page
 
 ```js
-import { auditFactors } from '@passkeyux/elements';
+import { auditFactors } from 'passkeyux/elements';
 auditFactors();            // { present: ['F01','F02',...], missingFromMvp: [...], vector: { F01: 3, ... } }
 fetch('/passkeys/factors') // server-enforced policies
 ```

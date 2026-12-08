@@ -2,7 +2,7 @@
 // objects and assertions signed with node:crypto keys (ES256, EdDSA, RS256),
 // so the server's verifier is exercised end-to-end without a browser.
 import { createHash, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
-import { toBase64Url, fromBase64Url } from '@passkeyux/core';
+import { toBase64Url, fromBase64Url } from 'passkeyux';
 
 // --- tiny CBOR encoder --------------------------------------------------------
 function head(major, n) {

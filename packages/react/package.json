@@ -1,4 +1,5 @@
 {
+  "private": true,
   "name": "@passkeyux/react",
   "version": "0.1.0",
   "description": "React components and hooks for PasskeyUX (thin wrappers over the Web Components).",

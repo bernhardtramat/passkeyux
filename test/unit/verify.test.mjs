@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyRegistration, verifyAuthentication, decodeCbor, VerificationError } from '@passkeyux/server';
-import { toBase64Url } from '@passkeyux/core';
+import { verifyRegistration, verifyAuthentication, decodeCbor, VerificationError } from 'passkeyux/server';
+import { toBase64Url } from 'passkeyux';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 const rpId = 'example.com';

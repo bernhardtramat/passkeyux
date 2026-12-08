@@ -1,4 +1,5 @@
 {
+  "private": true,
   "name": "@passkeyux/vue",
   "version": "0.1.0",
   "description": "Vue 3 components and composables for PasskeyUX (thin wrappers over the Web Components).",

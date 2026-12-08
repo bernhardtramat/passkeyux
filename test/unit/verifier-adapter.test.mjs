@@ -2,13 +2,13 @@
 // so the SimpleWebAuthn adapter is held to the built-in verifier's behaviour.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { builtinVerifier, VerificationError } from '@passkeyux/server';
-import { toBase64Url } from '@passkeyux/core';
+import { builtinVerifier, VerificationError } from 'passkeyux/server';
+import { toBase64Url } from 'passkeyux';
 import { SoftAuthenticator } from '../helpers/soft-authenticator.mjs';
 
 const verifiers = [['builtin', builtinVerifier]];
 try {
-  const { simpleWebAuthnVerifier } = await import('@passkeyux/verifier-simplewebauthn');
+  const { simpleWebAuthnVerifier } = await import('passkeyux/simplewebauthn');
   verifiers.push(['simplewebauthn', simpleWebAuthnVerifier()]);
 } catch (e) {
   console.warn('[skip] SimpleWebAuthn adapter not available:', e.message);

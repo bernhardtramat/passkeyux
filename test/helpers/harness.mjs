@@ -2,12 +2,12 @@
 // the passkey router mounted at /passkeys exactly as an Express app would.
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
-import { createPasskeyRouter } from '@passkeyux/server';
+import { createPasskeyRouter } from 'passkeyux/server';
 
 // Pick the WebAuthn verifier: VERIFIER=simplewebauthn uses the SimpleWebAuthn adapter,
 // anything else keeps the built-in verifier.
 const verifier = process.env.VERIFIER === 'simplewebauthn'
-  ? (await import('@passkeyux/verifier-simplewebauthn')).simpleWebAuthnVerifier()
+  ? (await import('passkeyux/simplewebauthn')).simpleWebAuthnVerifier()
   : undefined;
 
 export async function startHarness(routerOpts = {}) {

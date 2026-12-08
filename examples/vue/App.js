@@ -13,7 +13,7 @@ import {
   PasskeyUsernameField,
   usePasskeys,
   usePasskeySupport,
-} from '@passkeyux/vue';
+} from 'passkeyux/vue';
 
 const post = (path, fields) => fetch(path, { method: 'POST', body: new URLSearchParams(fields) });
 

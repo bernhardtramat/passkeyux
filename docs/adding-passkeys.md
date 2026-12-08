@@ -4,7 +4,7 @@ _Last updated: 2026-11-16_
 
 ## Before you start
 
-Adding passkeys takes eight steps: install three packages, give the library a database table, mount one router, and drop components into two pages. Your existing password login keeps working throughout; passkeys are added next to it.
+Adding passkeys takes eight steps: install one package, give the library a database table, mount one router, and drop components into two pages. Your existing password login keeps working throughout; passkeys are added next to it.
 
 ### What you will build
 
@@ -32,41 +32,34 @@ The RP ID (relying party ID) is the domain your passkeys belong to. Every passke
 - List every origin that will show passkey UI, e.g. `https://example.com` and `https://app.example.com`. The router refuses to start if an origin is outside the RP ID.
 - For local development use `localhost` and `http://localhost:<port>`.
 
-> The library is at v0.1 (MVP). It covers 11 of the 28 factors directly plus 5 through defaults. Notifications, renaming passkeys, mobile-app sharing and security-key-specific UI are on the roadmap (see the Reference section).
+> The library is an early release (v0.2, MVP). It covers 11 of the 28 factors directly plus 5 through defaults. Notifications, renaming passkeys, mobile-app sharing and security-key-specific UI are on the roadmap (see the Reference section).
 
 ## Step 1: Install the packages
 
-Install `server` on your backend and serve `elements` to the browser; `core` comes with both.
-
-The packages aren't on the npm registry yet, so install them from a local checkout of the repo:
+Everything is in one npm package:
 
 ```bash
-# build the library once
-cd /path/to/passkeyux
-npm install
-npm run build
-
-# then, in your website's project
-cd your-site
-npm install /path/to/passkeyux/packages/core \
-            /path/to/passkeyux/packages/server \
-            /path/to/passkeyux/packages/elements
+npm install passkeyux
 ```
 
-Once they are published (to npm or GitHub Packages), this becomes:
+Your backend imports `passkeyux/server`; the browser loads `passkeyux/elements`. React and Vue apps use `passkeyux/react` or `passkeyux/vue` instead of the raw elements, with nothing extra to install.
+
+Optional: to verify passkeys with SimpleWebAuthn instead of the built-in verifier (Step 7), also install `@simplewebauthn/server`:
 
 ```bash
-npm install @passkeyux/server @passkeyux/elements
+npm install @simplewebauthn/server
 ```
 
-| Package | Runs in | What it gives you |
+| Import | Runs in | What it gives you |
 | --- | --- | --- |
-| `@passkeyux/server` | Your Node backend | `createPasskeyRouter`, stores, session adapter, verifier |
-| `@passkeyux/elements` | The browser | Seven Web Components in one ES module (`dist/index.js`, about 37 KB unminified) |
-| `@passkeyux/core` | Both | Factor list, shared types, base64url helpers |
-| `@passkeyux/verifier-simplewebauthn` | Your backend (optional) | Swaps the built-in verifier for SimpleWebAuthn; see Step 7 |
+| `passkeyux/server` | Your Node backend | `createPasskeyRouter`, stores, session adapter, verifier |
+| `passkeyux/elements` | The browser | Seven Web Components in one ES module (about 40 KB unminified) |
+| `passkeyux/react` | The browser (React 18+) | The components as React components, plus `usePasskeys` and `usePasskeySupport` hooks |
+| `passkeyux/vue` | The browser (Vue 3.3+) | The components as Vue components, a plugin, and `usePasskeys` and `usePasskeySupport` composables |
+| `passkeyux/simplewebauthn` | Your backend (optional) | Swaps the built-in verifier for SimpleWebAuthn; see Step 7 |
+| `passkeyux` | Both | Factor list, shared types, base64url helpers |
 
-The three main packages have no third-party runtime dependencies.
+Each import path loads only its own code, so your server never loads browser code and your bundler leaves out the parts you don't import. React, Vue and SimpleWebAuthn are optional peer dependencies: npm doesn't install them for you, so use the ones your app already has. The server and elements have no third-party runtime dependencies.
 
 ## Step 2: Store passkeys in your database
 
@@ -188,7 +181,7 @@ Create one router, give it five callbacks into your existing user and session co
 // server.js
 import express from 'express';
 import session from 'express-session';
-import { createPasskeyRouter, expressSessionAdapter } from '@passkeyux/server';
+import { createPasskeyRouter, expressSessionAdapter } from 'passkeyux/server';
 import { DbPasskeyStore } from './passkey-store.js';
 import { db, findUserById, verifyUserPassword, userHasPassword, sendSecurityEmail } from './your-app.js';
 
@@ -266,10 +259,10 @@ Without it, users are asked to confirm their identity again immediately after lo
 ```js
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-app.get('/js/passkeys.js', (_req, res) => res.sendFile(require.resolve('@passkeyux/elements')));
+app.get('/js/passkeys.js', (_req, res) => res.sendFile(require.resolve('passkeyux/elements')));
 ```
 
-If your site uses a bundler (Vite, webpack, esbuild), skip this and `import '@passkeyux/elements'` in your frontend code instead.
+If your site uses a bundler (Vite, webpack, esbuild), skip this and `import 'passkeyux/elements'` in your frontend code instead.
 
 ### What each callback is for
 
@@ -327,11 +320,11 @@ Wrap your existing login form in four components: the form keeps working exactly
 
 ### Using React?
 
-Use `@passkeyux/react` instead of the raw elements: the same components as React components with callback props (`<PasskeySignInButton onSignIn={...} />`, `<PasskeyManager onDeleted={...} />`), plus `usePasskeys` and `usePasskeySupport` hooks. It is safe to import during server-side rendering. See [packages/react/README.md](../packages/react/README.md); the server steps in this guide are unchanged.
+Use `passkeyux/react` instead of the raw elements: the same components as React components with callback props (`<PasskeySignInButton onSignIn={...} />`, `<PasskeyManager onDeleted={...} />`), plus `usePasskeys` and `usePasskeySupport` hooks. It is safe to import during server-side rendering. See [packages/react/README.md](../packages/react/README.md); the server steps in this guide are unchanged.
 
 ### Using Vue?
 
-Use `@passkeyux/vue`: the same components as Vue components with events (`<PasskeySignInButton @sign-in="..." />`, `<PasskeyManager @deleted="..." />`), a plugin (`app.use(PasskeyUX, { api: '/passkeys' })`) and `usePasskeys` / `usePasskeySupport` composables. It is SSR-safe (Nuxt, Vite SSR). See [packages/vue/README.md](../packages/vue/README.md); the server steps in this guide are unchanged.
+Use `passkeyux/vue`: the same components as Vue components with events (`<PasskeySignInButton @sign-in="..." />`, `<PasskeyManager @deleted="..." />`), a plugin (`app.use(PasskeyUX, { api: '/passkeys' })`) and `usePasskeys` / `usePasskeySupport` composables. It is SSR-safe (Nuxt, Vite SSR). See [packages/vue/README.md](../packages/vue/README.md); the server steps in this guide are unchanged.
 
 ### Things to know
 
@@ -400,7 +393,7 @@ document.addEventListener('passkey-deleted', (e) => {
 Use the client directly instead of the components:
 
 ```js
-import { getClient } from '@passkeyux/elements';
+import { getClient } from 'passkeyux/elements';
 const client = getClient('/passkeys');
 
 const { passkeys, hasOtherSignInMethod } = await client.list();
@@ -486,7 +479,7 @@ Most of the security work is done for you; what's left is making sure your site'
 
 ### Content Security Policy
 
-The components put `<style>` elements inside their shadow DOM, and CSP applies to those. If your policy has a strict `style-src`, the components render unstyled. v0.1 needs:
+The components put `<style>` elements inside their shadow DOM, and CSP applies to those. If your policy has a strict `style-src`, the components render unstyled. The current release needs:
 
 ```
 Content-Security-Policy:
@@ -503,7 +496,7 @@ If your policy already allows inline styles, nothing changes.
 
 ### Same origin, CSRF and CORS
 
-- **Serve the API and the pages from the same origin.** The client sends cookies with `credentials: 'same-origin'`, so a separate API domain isn't supported in v0.1.
+- **Serve the API and the pages from the same origin.** The client sends cookies with `credentials: 'same-origin'`, so a separate API domain isn't supported yet.
 - **CSRF is handled.** Every state-changing request must carry the `X-PasskeyUX: 1` header, which the client always sends. A cross-site page can't add that header without a CORS preflight, so forged requests fail with 403.
 - **Don't loosen CORS for `/passkeys`.** If a gateway or framework adds `Access-Control-Allow-Origin: *` or allows that header from other origins, the CSRF protection weakens. Keep `/passkeys` same-origin only.
 
@@ -526,14 +519,14 @@ The verifier decides whether a passkey response is genuine. You have two options
 | Maturity | New code; have it reviewed before production | Widely used, maintained library |
 | Tested | 25 unit + 3 browser tests | Same tests, all passing |
 
-To switch, install the adapter and pass it to the router:
+To switch, install SimpleWebAuthn and pass the adapter to the router:
 
 ```bash
-npm install /path/to/passkeyux/packages/verifier-simplewebauthn @simplewebauthn/server
+npm install @simplewebauthn/server
 ```
 
 ```js
-import { simpleWebAuthnVerifier } from '@passkeyux/verifier-simplewebauthn';
+import { simpleWebAuthnVerifier } from 'passkeyux/simplewebauthn';
 
 const passkeys = createPasskeyRouter({
   // ...everything from Step 3
@@ -541,7 +534,7 @@ const passkeys = createPasskeyRouter({
 });
 ```
 
-Passkeys registered with either verifier keep working after switching; both store the public key in the same format. (Remove the adapter's `console.log` line before launch.)
+Passkeys registered with either verifier keep working after switching; both store the public key in the same format. The adapter prints one line (`Using simpleWebAuthnVerifier with attestation ...`) when it is created.
 
 ### Defaults you may want to change
 
@@ -631,7 +624,7 @@ Tick these off before turning passkeys on for real users.
 
 **Security**
 
-- [ ] Verifier decided: the built-in one has been reviewed, or you switched to the SimpleWebAuthn adapter (and removed its debug `console.log`).
+- [ ] Verifier decided: the built-in one has been reviewed, or you switched to the SimpleWebAuthn adapter.
 - [ ] Reauth for adding and deleting passkeys is left on.
 - [ ] Security emails are sent for `passkey.created` and `passkey.deleted`.
 - [ ] A rate limiter sits in front of `/passkeys`.
@@ -671,7 +664,7 @@ Most problems come from configuration (RP ID, origins, sessions) rather than the
 The router deliberately hides the exact verification reason from the browser. To see it in your server logs, wrap the verifier:
 
 ```js
-import { builtinVerifier } from '@passkeyux/server';
+import { builtinVerifier } from 'passkeyux/server';
 
 const loggingVerifier = {
   verifyRegistration: (i) => builtinVerifier.verifyRegistration(i).catch((e) => { console.warn('registration rejected:', e.message); throw e; }),
@@ -726,7 +719,7 @@ The returned router also has `markAuthenticated(req)`, `factors()` and a read-on
 
 `api` defaults to `/passkeys`. All events bubble out of the shadow DOM, so you can listen on `document`.
 
-### JavaScript exports (`@passkeyux/elements`)
+### JavaScript exports (`passkeyux/elements`)
 
 | Export | Purpose |
 | --- | --- |
@@ -754,8 +747,8 @@ The returned router also has `markAuthenticated(req)`, `factors()` and a read-on
 
 Non-GET requests need the `X-PasskeyUX: 1` header. Errors use `{ "error": { "code", "message" } }` with these codes: `NOT_SIGNED_IN`, `REAUTH_REQUIRED`, `LAST_PASSKEY`, `NOT_FOUND`, `CEREMONY_EXPIRED`, `VERIFICATION_FAILED`, `ALREADY_REGISTERED`, `BAD_REQUEST`, `RATE_LIMITED`, `INTERNAL`.
 
-### Not in v0.1 yet
+### Not built yet
 
 Education popover (F03/F04), official FIDO passkey icon (F05), passkey-first sign-up (F06), upgrade prompt after password login (F07), a dedicated "Add a security key" button (F09), account-recovery integration (F11), renaming passkeys (F15), built-in notification adapters (F14/F16/F27), mobile-app passkey sharing files (F22), automatic cleanup in password managers via the WebAuthn Signal API (F25), and translations.
 
-For how each file works internally, see the companion doc *PasskeyUX: Line-by-Line Code Walkthrough* (in the Passkeys Projects workspace). For a quick overview, see the [README](../README.md).
+For a quick overview, see the [README](../README.md).

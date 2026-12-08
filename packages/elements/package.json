@@ -1,4 +1,5 @@
 {
+  "private": true,
   "name": "@passkeyux/elements",
   "version": "0.1.0",
   "description": "Framework-agnostic Web Components for passkey discovery, setup, sign-in and deletion.",

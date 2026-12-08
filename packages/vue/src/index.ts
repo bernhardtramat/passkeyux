@@ -2,7 +2,7 @@
  * Vue 3 bindings for PasskeyUX.
  * ---------------------
  * The components are thin wrappers over the Web Components in
- * @passkeyux/elements: they render the custom element, pass props as
+ * passkeyux/elements: they render the custom element, pass props as
  * attributes and re-emit the elements' DOM events as Vue events.
  * ----------------------
  * The elements bundle touches browser globals (HTMLElement) when it loads, so

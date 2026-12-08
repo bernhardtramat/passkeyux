@@ -154,7 +154,7 @@ test('usePasskeys composable: create, list, remove (with last-passkey guard) and
 test('server-side rendering with vue/server-renderer does not touch browser globals', { skip }, async () => {
   const { createSSRApp, h } = await import('vue');
   const { renderToString } = await import('vue/server-renderer');
-  const m = await import('@passkeyux/vue');
+  const m = await import('passkeyux/vue');
   const app = createSSRApp({
     render: () =>
       h(m.PasskeyProvider, { api: '/auth/passkeys' }, () =>
@@ -169,5 +169,6 @@ test('server-side rendering with vue/server-renderer does not touch browser glob
   assert.match(html, /<passkey-manager[^>]*api="\/auth\/passkeys"/);
   assert.match(html, /<passkey-manager[^>]*class="x"/);
   assert.match(html, /<passkey-manager[^>]*slot="passkeys"/);
-  assert.match(html, /<passkey-promo[^>]*dismissible=""/);
+  // Vue's SSR writes an empty-string attribute in its short form (`dismissible`), which browsers read as "".
+  assert.match(html, /<passkey-promo[^>]*\sdismissible(="")?[\s>]/);
 });
